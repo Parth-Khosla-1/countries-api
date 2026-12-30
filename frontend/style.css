@@ -1,0 +1,353 @@
+/* =========================================
+   THEME VARIABLES (from style-guide.md)
+   ========================================= */
+:root {
+  --bg: hsl(0, 0%, 99%);
+  --surface: hsl(0, 100%, 100%);
+  --text: hsl(200, 15%, 8%);
+  --input: hsl(0, 0%, 50%);
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.06);
+}
+
+body.dark {
+  --bg: hsl(207, 26%, 17%);
+  --surface: hsl(209, 23%, 22%);
+  --text: hsl(0, 100%, 100%);
+  --input: hsl(0, 0%, 80%);
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   BASE & RESET
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.site-header {
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 22px 0;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.theme-toggle:hover {
+  opacity: 0.8;
+}
+
+/* =========================================
+   MAIN & CONTROLS BAR
+   ========================================= */
+.main-content {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--input);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 16px 14px;
+}
+
+.search-box input::placeholder {
+  color: var(--input);
+}
+
+.select-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.select-group select {
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  border: none;
+  border-radius: 6px;
+  padding: 16px 20px;
+  cursor: pointer;
+  min-width: 190px;
+}
+
+/* =========================================
+   STATUS MESSAGE
+   ========================================= */
+.status-message {
+  text-align: center;
+  font-weight: 600;
+  margin: 24px 0;
+  color: var(--input);
+}
+
+.status-message:empty {
+  display: none;
+}
+
+/* =========================================
+   COUNTRIES GRID & CARDS
+   ========================================= */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.country-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+}
+
+.country-flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.country-info {
+  padding: 22px 24px 30px;
+}
+
+.country-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.country-info p {
+  margin-bottom: 4px;
+}
+
+.country-info strong {
+  font-weight: 600;
+}
+
+/* =========================================
+   PAGINATION BAR
+   ========================================= */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.page-btn,
+.back-btn,
+.border-btn {
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled),
+.back-btn:hover,
+.border-btn:hover {
+  opacity: 0.85;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-weight: 600;
+}
+
+/* =========================================
+   COUNTRY DETAIL MODAL
+   ========================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 36px 0 56px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 44px;
+}
+
+.modal-body {
+  font-size: 16px;
+}
+
+.modal-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.modal-flag {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+.modal-detail h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.modal-info-grid p {
+  margin-bottom: 8px;
+}
+
+.modal-borders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.border-btn {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   DESKTOP RESPONSIVE (768px+)
+   ========================================= */
+@media (min-width: 768px) {
+  .site-title {
+    font-size: 1.4rem;
+  }
+
+  .controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-detail {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 72px;
+  }
+
+  .modal-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

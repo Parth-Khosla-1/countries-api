@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where in the world? | Countries</title>
+
+    <!-- Google Font: Nunito Sans (300, 600, 800) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="container header-content">
+        <h1 class="site-title">Where in the world?</h1>
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span aria-hidden="true">☾</span> Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <!-- Search, Region Filter & Sort Controls -->
+      <section class="controls" aria-label="Filter and sort countries">
+        <div class="search-box">
+          <svg
+            class="search-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search for a country..."
+            aria-label="Search for a country"
+          />
+        </div>
+
+        <div class="select-group">
+          <select id="region-filter" aria-label="Filter by Region">
+            <option value="">Filter by Region (All)</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+
+          <select id="sort-select" aria-label="Sort countries">
+            <option value="">Sort: Default</option>
+            <option value="name:asc">Name (A-Z)</option>
+            <option value="name:desc">Name (Z-A)</option>
+            <option value="population:desc">Population (High-Low)</option>
+            <option value="population:asc">Population (Low-High)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Status Message (loading / error / empty) -->
+      <p id="status-message" class="status-message" aria-live="polite"></p>
+
+      <!-- Countries Grid -->
+      <section
+        id="countries-grid"
+        class="countries-grid"
+        aria-label="Countries list"
+      ></section>
+
+      <!-- Pagination Bar -->
+      <nav id="pagination" class="pagination" aria-label="Pagination">
+        <button id="prev-btn" class="page-btn" type="button">Previous</button>
+        <span id="page-info" class="page-info">Page 1 of 1</span>
+        <button id="next-btn" class="page-btn" type="button">Next</button>
+      </nav>
+    </main>
+
+    <!-- Country Detail Modal -->
+    <div
+      id="country-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal-content container">
+        <button id="modal-close" class="back-btn" type="button">
+          &larr; Back
+        </button>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </body>
+</html>
