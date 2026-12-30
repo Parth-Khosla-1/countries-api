@@ -37,30 +37,17 @@ const getAllCountries = (req, res) => {
   }
 
   // PAGINATION
-  const pageNum = Number(page);
-  const limitNum = Number(limit);
+  const pageNum = Math.max(1, parseInt(page, 10) || 1);
+  const limitNum = Math.max(1, parseInt(limit, 10) || 10);
   const start = (pageNum - 1) * limitNum;
 
   res.json({
     total: result.length,
+    totalPages: Math.ceil(result.length / limitNum),
     page: pageNum,
     limit: limitNum,
     data: result.slice(start, start + limitNum)
   });
-};
-
-/* ===========================
-   GET COUNTRY BY ID
-   =========================== */
-const getCountryById = (req, res) => {
-  const id = Number(req.params.id);
-  const country = countries.find(c => c.id === id);
-
-  if (!country) {
-    return res.status(404).json({ message: "Country not found" });
-  }
-
-  res.json(country);
 };
 
 /* ===========================
@@ -127,7 +114,6 @@ const getCountryByCode = (req, res) => {
 
 module.exports = {
   getAllCountries,
-  getCountryById,
   getCountriesByName,
   getCountriesByRegion,
   getCountryByCode

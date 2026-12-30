@@ -3,7 +3,6 @@ const router = express.Router();
 
 const {
   getAllCountries,
-  getCountryById,
   getCountriesByName,
   getCountriesByRegion,
   getCountryByCode
@@ -25,8 +24,5 @@ router.get("/code/:code", getCountryByCode);
 
 // 📄 /api/countries?page=1&limit=10
 router.get("/", getAllCountries);
-
-// 🆔 /api/countries/123
-router.get("/:id", getCountryById);
 
 module.exports = router;
